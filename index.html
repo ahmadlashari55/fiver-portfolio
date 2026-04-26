@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahmad Raza — Web Developer & AI Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050510;
+      --surface: #0d0d1f;
+      --card: #111128;
+      --accent: #7c6dfa;
+      --accent2: #fa6d8e;
+      --text: #e8e8ff;
+      --muted: #7878aa;
+      --border: rgba(124,109,250,0.15);
+      --glow: rgba(124,109,250,0.3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    nav {
+      position: fixed; top: 0; width: 100%;
+      padding: 20px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+      background: rgba(5,5,16,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--accent); color: white !important; padding: 8px 20px; border-radius: 8px; }
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 40px 80px; position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(124,109,250,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 30% 80%, rgba(250,109,142,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(124,109,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(124,109,250,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; max-width: 700px; animation: fadeUp 0.8s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(124,109,250,0.1); border: 1px solid var(--border);
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(42px,7vw,80px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; }
+    .hero h1 .accent { color: var(--accent); }
+    .hero p { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 0 30px var(--glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px var(--glow); }
+    .btn-secondary { background: transparent; color: var(--text); padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 15px; border: 1px solid var(--border); transition: all 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .stat-number { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+    .section-sub { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 500px; margin-bottom: 60px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px; transition: all 0.3s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.3s; }
+    .service-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(124,109,250,0.15); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+    .service-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .service-desc { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .service-price { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); }
+    .service-price span { font-size: 13px; font-weight: 400; color: var(--muted); }
+    .skills-bg { background: var(--surface); }
+    .skills-inner { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+    .skill-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 16px; text-align: center; transition: all 0.3s; }
+    .skill-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+    .skill-name { font-size: 13px; font-weight: 600; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: all 0.3s; }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(124,109,250,0.15); }
+    .project-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+    .t1 { background: linear-gradient(135deg,#1a1a3e,#2d1b69); }
+    .t2 { background: linear-gradient(135deg,#1a2e1a,#1b4d2d); }
+    .t3 { background: linear-gradient(135deg,#2e1a1a,#4d1b1b); }
+    .t4 { background: linear-gradient(135deg,#1a2a3e,#1b3a5d); }
+    .project-info { padding: 24px; }
+    .project-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .project-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+    .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; transition: gap 0.2s; }
+    .project-link:hover { gap: 10px; }
+    .contact-bg { background: var(--surface); }
+    .contact-inner { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .contact-info h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; }
+    .contact-info p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 40px; }
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+    .contact-link { display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+    .contact-link:hover { color: var(--accent); }
+    .c-icon { width: 42px; height: 42px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 40px; }
+    .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .contact-card p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .fiverr-btn { display: block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; padding: 16px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; text-align: center; transition: all 0.2s; box-shadow: 0 0 30px var(--glow); margin-bottom: 16px; }
+    .fiverr-btn:hover { transform: translateY(-2px); }
+    .github-btn { display: block; background: var(--surface); color: var(--text); padding: 16px 24px; border-radius: 12px; text-decoration: none; font-weight: 500; font-size: 15px; text-align: center; border: 1px solid var(--border); transition: all 0.2s; }
+    .github-btn:hover { border-color: var(--accent); color: var(--accent); }
+    footer { padding: 40px; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer span { color: var(--accent); }
+    @media(max-width:768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      section { padding: 60px 20px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .skills-inner, .contact-inner { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">Ahmad<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://fiverr.com/ahmadlashari5" target="_blank" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> Available for freelance work</div>
+      <h1>Web Developer<br><span class="accent">& AI Specialist</span></h1>
+      <p>I'm Ahmad Raza from Pakistan 🇵🇰 — I build professional websites, smart chatbots, and AI automation systems that help businesses grow online.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">View My Services</a>
+        <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="btn-secondary">Hire on Fiverr ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-number">29+</div><div class="stat-label">GitHub Projects</div></div>
+        <div><div class="stat-number">3+</div><div class="stat-label">Services Offered</div></div>
+        <div><div class="stat-number">100%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="section-tag">What I Do</div>
+    <h2 class="section-title">My Services</h2>
+    <p class="section-sub">Professional digital services to help your business grow online.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🤖</span>
+        <div class="service-title">Chatbot Development</div>
+        <p class="service-desc">Smart, modern chatbots for your website built with HTML, CSS and JavaScript. Dark mode, auto replies, typing animation and mobile friendly design.</p>
+        <div class="service-price">$15 <span>/ starting</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌐</span>
+        <div class="service-title">Website Development</div>
+        <p class="service-desc">Beautiful, fast and responsive pages built with HTML, CSS and JavaScript. Perfect for businesses, portfolios and landing pages.</p>
+        <div class="service-price">$20 <span>/ starting</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚡</span>
+        <div class="service-title">AI Automation Setup</div>
+        <p class="service-desc">Complete AI automation — chatbot setup, email automation, Google Sheets tracking and workflow management for your business.</p>
+        <div class="service-price">$20 <span>/ starting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="skills-bg">
+    <div class="skills-inner" id="skills">
+      <div class="section-tag">Tech Stack</div>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-sub">Technologies and tools I use to build amazing digital products.</p>
+      <div class="skills-grid">
+        <div class="skill-item"><span class="skill-icon">🌐</span><div class="skill-name">HTML5</div></div>
+        <div class="skill-item"><span class="skill-icon">🎨</span><div class="skill-name">CSS3</div></div>
+        <div class="skill-item"><span class="skill-icon">⚡</span><div class="skill-name">JavaScript</div></div>
+        <div class="skill-item"><span class="skill-icon">🤖</span><div class="skill-name">Chatbot Dev</div></div>
+        <div class="skill-item"><span class="skill-icon">🔮</span><div class="skill-name">AI Tools</div></div>
+        <div class="skill-item"><span class="skill-icon">📊</span><div class="skill-name">Google Sheets</div></div>
+        <div class="skill-item"><span class="skill-icon">🔄</span><div class="skill-name">Automation</div></div>
+        <div class="skill-item"><span class="skill-icon">📱</span><div class="skill-name">Responsive</div></div>
+        <div class="skill-item"><span class="skill-icon">🐙</span><div class="skill-name">GitHub</div></div>
+        <div class="skill-item"><span class="skill-icon">💬</span><div class="skill-name">Tidio</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="section-tag">My Work</div>
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-sub">A selection of projects I have built and deployed.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb t1">🤖</div>
+        <div class="project-info">
+          <div class="project-tag">Chatbot • JavaScript</div>
+          <div class="project-name">SmartBot — AI Chatbot</div>
+          <p class="project-desc">Professional chatbot with dark mode, smart replies, typing animation and sound notifications.</p>
+          <a href="https://ahmadlashari55.github.io/chatbot-site" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t2">🛒</div>
+        <div class="project-info">
+          <div class="project-tag">E-commerce • HTML/CSS</div>
+          <div class="project-name">Wholesale Bazaar</div>
+          <p class="project-desc">Professional e-commerce store with product listings, clean design and responsive layout.</p>
+          <a href="https://ahmadlashari55.github.io/Wholesale-Bazaar" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t3">🔧</div>
+        <div class="project-info">
+          <div class="project-tag">Business • HTML/CSS</div>
+          <div class="project-name">Online Mechanic</div>
+          <p class="project-desc">Professional business service page for an online mechanic company with service listings.</p>
+          <a href="https://ahmadlashari55.github.io/online-mechanic" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t4">💊</div>
+        <div class="project-info">
+          <div class="project-tag">Web App • JavaScript</div>
+          <div class="project-name">Medicine Finder</div>
+          <p class="project-desc">Smart web app helping users find affordable medicines with search functionality.</p>
+          <a href="https://ahmadlashari55.github.io/affordable-medicine-finder" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact-bg" id="contact">
+    <div class="contact-inner">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">Get In Touch</div>
+          <h2>Let's Work Together!</h2>
+          <p>Have a project in mind? I'd love to help you build something amazing. Reach out through any of these channels!</p>
+          <div class="contact-links">
+            <a href="mailto:ahmadrazalashari5@gmail.com" class="contact-link">
+              <div class="c-icon">📧</div> ahmadrazalashari5@gmail.com
+            </a>
+            <a href="https://github.com/ahmadlashari55" target="_blank" class="contact-link">
+              <div class="c-icon">🐙</div> github.com/ahmadlashari55
+            </a>
+            <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="contact-link">
+              <div class="c-icon">💼</div> fiverr.com/ahmadlashari5
+            </a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Ready to start? 🚀</h3>
+          <p>Order directly on Fiverr or check my GitHub for more projects!</p>
+          <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="fiverr-btn">🚀 Hire Me on Fiverr</a>
+          <a href="https://github.com/ahmadlashari55" target="_blank" class="github-btn">🐙 View GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 <span>Ahmad Raza</span> — Web Developer & AI Specialist from Pakistan 🇵🇰</footer>
+
+</body>
+</html>
