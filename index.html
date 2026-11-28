@@ -1,291 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ahmad Raza — Web Developer & AI Specialist</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #050510;
-      --surface: #0d0d1f;
-      --card: #111128;
-      --accent: #7c6dfa;
-      --accent2: #fa6d8e;
-      --text: #e8e8ff;
-      --muted: #7878aa;
-      --border: rgba(124,109,250,0.15);
-      --glow: rgba(124,109,250,0.3);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
-    nav {
-      position: fixed; top: 0; width: 100%;
-      padding: 20px 40px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 100;
-      background: rgba(5,5,16,0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: var(--text); text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta { background: var(--accent); color: white !important; padding: 8px 20px; border-radius: 8px; }
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 120px 40px 80px; position: relative; overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(124,109,250,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 30% 80%, rgba(250,109,142,0.08) 0%, transparent 60%);
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(124,109,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(124,109,250,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    .hero-content { position: relative; max-width: 700px; animation: fadeUp 0.8s ease both; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(124,109,250,0.1); border: 1px solid var(--border);
-      padding: 6px 16px; border-radius: 100px; font-size: 13px; color: var(--accent);
-      margin-bottom: 28px;
-    }
-    .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
-    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(42px,7vw,80px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; }
-    .hero h1 .accent { color: var(--accent); }
-    .hero p { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary { background: var(--accent); color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 0 30px var(--glow); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px var(--glow); }
-    .btn-secondary { background: transparent; color: var(--text); padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 15px; border: 1px solid var(--border); transition: all 0.2s; }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .stat-number { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; }
-    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
-    .section-tag { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
-    .section-sub { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 500px; margin-bottom: 60px; }
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px; transition: all 0.3s; position: relative; overflow: hidden; }
-    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.3s; }
-    .service-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(124,109,250,0.15); }
-    .service-card:hover::before { opacity: 1; }
-    .service-icon { font-size: 36px; margin-bottom: 20px; display: block; }
-    .service-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
-    .service-desc { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
-    .service-price { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); }
-    .service-price span { font-size: 13px; font-weight: 400; color: var(--muted); }
-    .skills-bg { background: var(--surface); }
-    .skills-inner { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
-    .skill-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 16px; text-align: center; transition: all 0.3s; }
-    .skill-item:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .skill-icon { font-size: 28px; margin-bottom: 10px; display: block; }
-    .skill-name { font-size: 13px; font-weight: 600; }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: all 0.3s; }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(124,109,250,0.15); }
-    .project-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
-    .t1 { background: linear-gradient(135deg,#1a1a3e,#2d1b69); }
-    .t2 { background: linear-gradient(135deg,#1a2e1a,#1b4d2d); }
-    .t3 { background: linear-gradient(135deg,#2e1a1a,#4d1b1b); }
-    .t4 { background: linear-gradient(135deg,#1a2a3e,#1b3a5d); }
-    .project-info { padding: 24px; }
-    .project-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-    .project-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
-    .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; transition: gap 0.2s; }
-    .project-link:hover { gap: 10px; }
-    .contact-bg { background: var(--surface); }
-    .contact-inner { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-    .contact-info h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; }
-    .contact-info p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 40px; }
-    .contact-links { display: flex; flex-direction: column; gap: 16px; }
-    .contact-link { display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: color 0.2s; }
-    .contact-link:hover { color: var(--accent); }
-    .c-icon { width: 42px; height: 42px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 40px; }
-    .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-    .contact-card p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-    .fiverr-btn { display: block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; padding: 16px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; text-align: center; transition: all 0.2s; box-shadow: 0 0 30px var(--glow); margin-bottom: 16px; }
-    .fiverr-btn:hover { transform: translateY(-2px); }
-    .github-btn { display: block; background: var(--surface); color: var(--text); padding: 16px 24px; border-radius: 12px; text-decoration: none; font-weight: 500; font-size: 15px; text-align: center; border: 1px solid var(--border); transition: all 0.2s; }
-    .github-btn:hover { border-color: var(--accent); color: var(--accent); }
-    footer { padding: 40px; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    footer span { color: var(--accent); }
-    @media(max-width:768px) {
-      nav { padding: 16px 20px; }
-      .nav-links { display: none; }
-      .hero { padding: 100px 20px 60px; }
-      section { padding: 60px 20px; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .skills-inner, .contact-inner { padding: 60px 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ahmad Raza — Full-Stack Web Developer &amp; Chatbot Creator</title>
+<meta name="description" content="Muhammad Ahmad Raza from Rahim Yar Khan, Pakistan — full-stack web developer and chatbot creator. Laravel, PHP, MySQL, HTML, CSS, JavaScript and Bootstrap. Real projects on GitHub, and YouTube channel AHMAD STORIES.">
+<meta property="og:title" content="Muhammad Ahmad Raza — Full-Stack Web Developer">
+<meta property="og:description" content="I build websites, Laravel web apps and chatbots. Based in Rahim Yar Khan, Pakistan.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ahmadlashari55.github.io/fiver-portfolio/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Ahmad Raza","jobTitle":"Full-Stack Web Developer and Chatbot Creator","homeLocation":{"@type":"Place","name":"Rahim Yar Khan, Pakistan"},"alumniOf":{"@type":"EducationalOrganization","name":"Khawaja Fareed University of Engineering and Information Technology"},"sameAs":["https://github.com/ahmadlashari55","https://www.youtube.com/@ahmadlashari973","https://www.instagram.com/ahmad_lashari55"]}
+</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1a1a1a; background: #f6f7f9; line-height: 1.6; }
+a { color: #0b5fff; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+nav { background: #111827; color: #fff; position: sticky; top: 0; z-index: 10; }
+nav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 12px 20px; }
+nav a { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 600; }
+nav a.brand { color: #fff; font-size: 17px; font-weight: 800; margin-right: auto; }
+header { background: #111827; color: #fff; padding: 56px 0 48px; }
+.hero { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+.avatar { width: 132px; height: 132px; border-radius: 50%; background: #f97316; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; flex: none; }
+header h1 { margin: 0 0 6px; font-size: 38px; line-height: 1.15; }
+header .role { font-size: 19px; color: #fdba74; font-weight: 700; margin: 0 0 12px; }
+header p { color: #d1d5db; max-width: 680px; margin: 8px 0; }
+.badge { display: inline-block; background: #16a34a; color: #fff; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-block; background: #f97316; color: #fff !important; text-decoration: none; font-weight: 800; padding: 12px 18px; border-radius: 10px; }
+.btn.ghost { background: transparent; border: 1px solid #9ca3af; }
+main { padding: 8px 0 48px; }
+section { padding-top: 28px; }
+h2 { font-size: 26px; margin: 0 0 8px; }
+.lead { color: #4b5563; max-width: 760px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 18px; }
+.stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+.stat b { font-size: 28px; display: block; }
+.stat span { font-size: 14px; color: #4b5563; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.card h3 { margin: 0; font-size: 19px; }
+.tag { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #0b5fff; }
+.meta { font-size: 14px; color: #4b5563; }
+.card a { font-weight: 700; }
+.box { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; margin-top: 18px; }
+.skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.skills span { background: #111827; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+.step { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+.step b { font-size: 18px; }
+.small { font-size: 13px; color: #6b7280; }
+footer { background: #111827; color: #d1d5db; padding: 28px 20px; font-size: 14px; }
+footer a { color: #fff; }
+@media (max-width: 600px) { header h1 { font-size: 29px; } }
+</style>
 </head>
 <body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Ahmad Raza</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-  <nav>
-    <a href="#" class="logo">Ahmad<span>.</span>dev</a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="https://fiverr.com/ahmadlashari5" target="_blank" class="nav-cta">Hire Me</a></li>
-    </ul>
-  </nav>
-
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="hero-badge"><span class="badge-dot"></span> Available for freelance work</div>
-      <h1>Web Developer<br><span class="accent">& AI Specialist</span></h1>
-      <p>I'm Ahmad Raza from Pakistan 🇵🇰 — I build professional websites, smart chatbots, and AI automation systems that help businesses grow online.</p>
-      <div class="hero-btns">
-        <a href="#services" class="btn-primary">View My Services</a>
-        <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="btn-secondary">Hire on Fiverr ↗</a>
-      </div>
-      <div class="hero-stats">
-        <div><div class="stat-number">29+</div><div class="stat-label">GitHub Projects</div></div>
-        <div><div class="stat-number">3+</div><div class="stat-label">Services Offered</div></div>
-        <div><div class="stat-number">100%</div><div class="stat-label">Satisfaction</div></div>
+<header id="top">
+  <div class="wrap hero">
+    <div class="avatar" aria-label="Muhammad Ahmad Raza — initials AR">AR</div>
+    <div>
+      <span class="badge">Available for freelance work</span>
+      <h1>Hello, I&rsquo;m Muhammad Ahmad Raza</h1>
+      <p class="role">Full-Stack Web Developer &amp; Chatbot Creator</p>
+      <p>I build fast, responsive websites, Laravel web apps and smart chatbots — from the first brief to a live, working site. Based in Rahim Yar Khan, Pakistan.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">View my projects</a>
+        <a class="btn ghost" href="mailto:ahmadrazalashari5@gmail.com">Email me</a>
       </div>
     </div>
   </div>
+</header>
 
-  <section id="services">
-    <div class="section-tag">What I Do</div>
-    <h2 class="section-title">My Services</h2>
-    <p class="section-sub">Professional digital services to help your business grow online.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <span class="service-icon">🤖</span>
-        <div class="service-title">Chatbot Development</div>
-        <p class="service-desc">Smart, modern chatbots for your website built with HTML, CSS and JavaScript. Dark mode, auto replies, typing animation and mobile friendly design.</p>
-        <div class="service-price">$15 <span>/ starting</span></div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🌐</span>
-        <div class="service-title">Website Development</div>
-        <p class="service-desc">Beautiful, fast and responsive pages built with HTML, CSS and JavaScript. Perfect for businesses, portfolios and landing pages.</p>
-        <div class="service-price">$20 <span>/ starting</span></div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">⚡</span>
-        <div class="service-title">AI Automation Setup</div>
-        <p class="service-desc">Complete AI automation — chatbot setup, email automation, Google Sheets tracking and workflow management for your business.</p>
-        <div class="service-price">$20 <span>/ starting</span></div>
-      </div>
+<main class="wrap">
+  <section id="about">
+    <h2>About me</h2>
+    <p class="lead">I&rsquo;m a full-stack web developer from Rahim Yar Khan, Pakistan — my hometown is Rajanpur. I studied Computer Science at Khawaja Fareed University of Engineering and Information Technology. I also run the YouTube channel <a href="https://www.youtube.com/@ahmadlashari973" target="_blank" rel="noopener">AHMAD STORIES</a>, mostly short Islamic motivational Shorts, and I create Islamic content on Instagram as <a href="https://www.instagram.com/ahmad_lashari55" target="_blank" rel="noopener">@ahmad_lashari55</a>.</p>
+    <p class="lead">Right now I&rsquo;m in DigiSkills 3.0 Batch-05 — AI Assisted Software Development (Vibe Coding) &amp; E-Commerce Management — with classes starting 1 December 2026. I&rsquo;m a seller on Fiverr and I&rsquo;m available for freelance web and chatbot work.</p>
+    <div class="stats">
+      <div class="stat"><b>39</b><span>Public repositories on GitHub</span></div>
+      <div class="stat"><b>388</b><span>YouTube videos on AHMAD STORIES</span></div>
+      <div class="stat"><b>717</b><span>YouTube subscribers</span></div>
+      <div class="stat"><b>70,156</b><span>YouTube views</span></div>
     </div>
+    <p class="small">Counts as checked on 28 Nov 2026 — they change as I publish more. I have not added any invented years of experience, client counts or testimonials: what you see here is my real work.</p>
   </section>
-
-  <div class="skills-bg">
-    <div class="skills-inner" id="skills">
-      <div class="section-tag">Tech Stack</div>
-      <h2 class="section-title">Skills & Expertise</h2>
-      <p class="section-sub">Technologies and tools I use to build amazing digital products.</p>
-      <div class="skills-grid">
-        <div class="skill-item"><span class="skill-icon">🌐</span><div class="skill-name">HTML5</div></div>
-        <div class="skill-item"><span class="skill-icon">🎨</span><div class="skill-name">CSS3</div></div>
-        <div class="skill-item"><span class="skill-icon">⚡</span><div class="skill-name">JavaScript</div></div>
-        <div class="skill-item"><span class="skill-icon">🤖</span><div class="skill-name">Chatbot Dev</div></div>
-        <div class="skill-item"><span class="skill-icon">🔮</span><div class="skill-name">AI Tools</div></div>
-        <div class="skill-item"><span class="skill-icon">📊</span><div class="skill-name">Google Sheets</div></div>
-        <div class="skill-item"><span class="skill-icon">🔄</span><div class="skill-name">Automation</div></div>
-        <div class="skill-item"><span class="skill-icon">📱</span><div class="skill-name">Responsive</div></div>
-        <div class="skill-item"><span class="skill-icon">🐙</span><div class="skill-name">GitHub</div></div>
-        <div class="skill-item"><span class="skill-icon">💬</span><div class="skill-name">Tidio</div></div>
-      </div>
-    </div>
-  </div>
 
   <section id="projects">
-    <div class="section-tag">My Work</div>
-    <h2 class="section-title">Recent Projects</h2>
-    <p class="section-sub">A selection of projects I have built and deployed.</p>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-thumb t1">🤖</div>
-        <div class="project-info">
-          <div class="project-tag">Chatbot • JavaScript</div>
-          <div class="project-name">SmartBot — AI Chatbot</div>
-          <p class="project-desc">Professional chatbot with dark mode, smart replies, typing animation and sound notifications.</p>
-          <a href="https://ahmadlashari55.github.io/chatbot-site" target="_blank" class="project-link">View Project →</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-thumb t2">🛒</div>
-        <div class="project-info">
-          <div class="project-tag">E-commerce • HTML/CSS</div>
-          <div class="project-name">Wholesale Bazaar</div>
-          <p class="project-desc">Professional e-commerce store with product listings, clean design and responsive layout.</p>
-          <a href="https://ahmadlashari55.github.io/Wholesale-Bazaar" target="_blank" class="project-link">View Project →</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-thumb t3">🔧</div>
-        <div class="project-info">
-          <div class="project-tag">Business • HTML/CSS</div>
-          <div class="project-name">Online Mechanic</div>
-          <p class="project-desc">Professional business service page for an online mechanic company with service listings.</p>
-          <a href="https://ahmadlashari55.github.io/online-mechanic" target="_blank" class="project-link">View Project →</a>
-        </div>
-      </div>
-      <div class="project-card">
-        <div class="project-thumb t4">💊</div>
-        <div class="project-info">
-          <div class="project-tag">Web App • JavaScript</div>
-          <div class="project-name">Medicine Finder</div>
-          <p class="project-desc">Smart web app helping users find affordable medicines with search functionality.</p>
-          <a href="https://ahmadlashari55.github.io/affordable-medicine-finder" target="_blank" class="project-link">View Project →</a>
-        </div>
-      </div>
+    <h2>Featured projects</h2>
+    <p class="lead">A selection of projects I have actually built. Every one links to its real GitHub repository.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Laravel 12 • PHP • MySQL</span>
+        <h3>StockFlow POS — Inventory &amp; Point of Sale</h3>
+        <p>Complete POS and inventory system: role-based access (Admin, Staff, Cashier), stock tracking with a movement ledger, low-stock alerts, AJAX cart, printable thermal receipts, expense tracking and sales / profit reports with CSV export.</p>
+        <p class="meta">Demo accounts included in the repo README.</p>
+        <a href="https://github.com/ahmadlashari55/stockflow-pos" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Laravel 12 • PHP • MySQL</span>
+        <h3>FitTrack — Health &amp; Fitness Tracker</h3>
+        <p>Full-stack fitness app: log food from a pre-seeded list of 40+ Pakistani foods with calorie counts, track exercise with MET-based calorie burn, and get rule-based AI suggestions for weight loss, gain or maintenance. Dashboard with Chart.js.</p>
+        <a href="https://github.com/ahmadlashari55/fittrack" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">JavaScript • HTML • CSS</span>
+        <h3>SmartBot — AI Chat Assistant</h3>
+        <p>Single-page chatbot that greets you, answers common questions, tells the time and date, cracks jokes and does simple maths — all in the browser, with no server, build step or API key. Dark mode, quick replies, typing animation and chat download.</p>
+        <a href="https://github.com/ahmadlashari55/chatbot-site" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">HTML • GitHub Pages • Affiliate</span>
+        <h3>Ahmad&rsquo;s Deals — Daraz Finds</h3>
+        <p>A free GitHub Pages showroom of 6 Daraz products I checked myself — real prices in PKR, ratings, sellers and honest notes about what to check before ordering. Live now.</p>
+        <a href="https://ahmadlashari55.github.io/daraz-deals/" target="_blank" rel="noopener">Visit live site →</a>
+        <a href="https://github.com/ahmadlashari55/daraz-deals" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">HTML • CSS • JavaScript</span>
+        <h3>RoomFindr — Rent Finder</h3>
+        <p>A web app to help people find rental rooms. Built with HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/ahmadlashari55/roomfindr-rent-finder" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">HTML • CSS • JavaScript</span>
+        <h3>Nexlify — Tech Startup Landing Page</h3>
+        <p>A clean, responsive landing page for a tech startup, built with HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/ahmadlashari55/nexlify-website" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+    </div>
+    <p style="margin-top:16px"><a href="https://github.com/ahmadlashari55?tab=repositories" target="_blank" rel="noopener"><strong>See all 39 public repositories on GitHub →</strong></a></p>
+  </section>
+
+  <section id="services">
+    <h2>Services — how I can help you</h2>
+    <p class="lead">End-to-end web development, from the first line of code to launch.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Web Development</span>
+        <h3>Websites &amp; Landing Pages</h3>
+        <p>Fast, responsive websites for businesses, portfolios and landing pages — HTML, CSS, JavaScript and Bootstrap, tested on mobile and desktop.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Laravel • PHP • MySQL</span>
+        <h3>Web Apps &amp; Dashboards</h3>
+        <p>Full-stack apps with login, roles, databases and reports — like StockFlow POS and FitTrack. Built with Laravel 12, PHP and MySQL.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Chatbots • AI Automation</span>
+        <h3>Chatbots &amp; AI Automation</h3>
+        <p>Smart chatbots for your website, plus AI automation setup — chatbot setup, email automation and Google Sheets tracking for your business.</p>
+      </article>
     </div>
   </section>
 
-  <div class="contact-bg" id="contact">
-    <div class="contact-inner">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="section-tag">Get In Touch</div>
-          <h2>Let's Work Together!</h2>
-          <p>Have a project in mind? I'd love to help you build something amazing. Reach out through any of these channels!</p>
-          <div class="contact-links">
-            <a href="mailto:ahmadrazalashari5@gmail.com" class="contact-link">
-              <div class="c-icon">📧</div> ahmadrazalashari5@gmail.com
-            </a>
-            <a href="https://github.com/ahmadlashari55" target="_blank" class="contact-link">
-              <div class="c-icon">🐙</div> github.com/ahmadlashari55
-            </a>
-            <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="contact-link">
-              <div class="c-icon">💼</div> fiverr.com/ahmadlashari5
-            </a>
-          </div>
-        </div>
-        <div class="contact-card">
-          <h3>Ready to start? 🚀</h3>
-          <p>Order directly on Fiverr or check my GitHub for more projects!</p>
-          <a href="https://fiverr.com/ahmadlashari5" target="_blank" class="fiverr-btn">🚀 Hire Me on Fiverr</a>
-          <a href="https://github.com/ahmadlashari55" target="_blank" class="github-btn">🐙 View GitHub Profile</a>
-        </div>
-      </div>
+  <section>
+    <h2>How I deliver every project</h2>
+    <div class="steps">
+      <div class="step"><b>1. Brief</b><p>I review your brief, goals and audience to define a clear scope before I start building.</p></div>
+      <div class="step"><b>2. Build</b><p>I build a responsive site or app with your preferred stack, and share progress as I go.</p></div>
+      <div class="step"><b>3. Test</b><p>I test it across devices and browsers, fix what breaks, and check the details with you.</p></div>
+      <div class="step"><b>4. Launch</b><p>I help with deployment and hosting setup, then support the site after launch.</p></div>
     </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; tools</h2>
+    <p class="lead">The tools I work with day to day — and what I&rsquo;m learning now.</p>
+    <div class="skills">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Git</span><span>GitHub</span><span>Chatbot Development</span><span>AI Automation</span><span>Google Sheets</span><span>Responsive Design</span>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Currently learning</h3>
+      <p>DigiSkills 3.0 Batch-05 — <strong>AI Assisted Software Development (Vibe Coding)</strong> &amp; <strong>E-Commerce Management</strong>. Classes start 1 December 2026.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let&rsquo;s work together</h2>
+    <p class="lead">Have a project in mind? Send me a message and I&rsquo;ll get back to you as soon as possible.</p>
+    <div class="box">
+      <p>Email: <a href="mailto:ahmadrazalashari5@gmail.com">ahmadrazalashari5@gmail.com</a><br>
+      GitHub: <a href="https://github.com/ahmadlashari55" target="_blank" rel="noopener">github.com/ahmadlashari55</a><br>
+      YouTube: <a href="https://www.youtube.com/@ahmadlashari973" target="_blank" rel="noopener">AHMAD STORIES (@ahmadlashari973)</a><br>
+      Instagram: <a href="https://www.instagram.com/ahmad_lashari55" target="_blank" rel="noopener">@ahmad_lashari55</a></p>
+      <p class="small">No phone number is listed here yet — send me your number and I&rsquo;ll add it. Your photo can replace the “AR” avatar above — send the photo and I&rsquo;ll add it.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Muhammad Ahmad Raza</strong> — Full-Stack Web Developer &amp; Chatbot Creator, Rahim Yar Khan, Pakistan.<br>
+    Built with real data only — no dummy projects, clients or testimonials. Last updated 28 Nov 2026.</p>
   </div>
-
-  <footer>© 2026 <span>Ahmad Raza</span> — Web Developer & AI Specialist from Pakistan 🇵🇰</footer>
-
+</footer>
 </body>
 </html>
