@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ & Lead Capture Chatbot — Demo by Muhammad Ahmad Raza</title>
+<style>body{font-family:system-ui;margin:0;background:#f4f6fb}header{background:#123;color:#fff;padding:20px}main{max-width:640px;margin:20px auto;padding:0 16px}#chat{background:#fff;border-radius:12px;padding:16px;min-height:320px;box-shadow:0 2px 12px #0002}.msg{margin:8px 0;padding:10px 14px;border-radius:14px;max-width:85%}.bot{background:#eef2ff}.user{background:#123;color:#fff;margin-left:auto}button{margin:4px;padding:8px 14px;border:1px solid #123;background:#fff;border-radius:20px;cursor:pointer}input{padding:10px;width:70%}footer{text-align:center;color:#555;padding:16px}</style></head>
+<body><header><h1>Business FAQ & Lead Capture Chatbot</h1><p>Demo built by Muhammad Ahmad Raza — answers FAQs instantly and captures leads 24/7.</p></header>
+<main><div id="chat"></div><div id="quick"></div>
+<p><input id="in" placeholder="Ask about price, timings, location..."><button onclick="send()">Send</button></p></main>
+<footer>Full-Stack Developer | AI Automation & Chatbots</footer>
+<script>
+const chat=document.getElementById('chat');let lead={};
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=9999}
+const faq=[[/price|cost|charge/i,"Our pilot starts at $79 one-time, live in 2–3 days. Want a fixed quote for your business?"],[/time|hour|open/i,"We reply 24/7 here. Office hours are Mon–Sat, 9am–6pm."],[/where|location|address/i,"We work online worldwide, in writing — no calls needed."],[/book|appointment|order/i,"I can take your details and the team will confirm. What is your name?"]];
+function bot(t){for(const[r,a]of faq)if(r.test(t)){add(a,'bot');if(/book|appointment|order/i.test(t))lead.step='name';return}
+ if(lead.step==='name'){lead.name=t;lead.step='contact';add('Thanks '+t+'. What is your email or WhatsApp number?','bot');return}
+ if(lead.step==='contact'){lead.contact=t;lead.step='done';add('Lead captured ✅ Name: '+lead.name+', Contact: '+lead.contact+'. The business owner gets this instantly — even after hours.','bot');return}
+ add("I can answer price, timings and location, or capture your details for a callback. Try the buttons below.",'bot')}
+function send(){const i=document.getElementById('in');if(!i.value.trim())return;add(i.value,'user');bot(i.value);i.value=''}
+['What is the price?','What are your timings?','Where are you located?','Book an appointment'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{add(q,'user');bot(q)};document.getElementById('quick').appendChild(b)});
+add("Hi! I answer business FAQs instantly and capture leads while you sleep. Ask me something, or tap Book an appointment.",'bot');
+</script></body></html>
